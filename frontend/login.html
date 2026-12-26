@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DermaLens - Sign in</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body class="landing">
+  <div class="shape sphere"></div>
+  <div class="shape ring"></div>
+  <div class="shape cube"></div>
+  <div class="shape hexagon"></div>
+
+  <div class="top">
+    <div>
+      <h1>Derma<span>Lens</span></h1>
+      <p class="lead">Your skin changes over time. DermaLens helps you notice, understand and record those changes.</p>
+      <p>It studies a photo and a few simple answers, estimates a risk level and shows the reasons behind it, so a dermatologist can review them.</p>
+    </div>
+    <form id="auth" class="card narrow">
+      <h2 id="title">Log in</h2>
+      <label>Username<input type="text" name="username" minlength="3" maxlength="40" autocomplete="username" required></label>
+      <label>Password<input type="password" name="password" minlength="8" maxlength="100" autocomplete="current-password" required></label>
+      <button type="submit" id="go">Log in</button>
+      <p id="error" role="alert"></p>
+      <p class="switch"><a href="#" id="toggle">New here? Create an account</a></p>
+    </form>
+  </div>
+
+  <div class="block">
+    <h2>Healthy skin habits</h2>
+    <div class="tiles">
+      <div class="tile"><h3>Protect from the sun</h3><p>Use sunscreen of SPF 30 or more and reapply about every two hours outdoors.</p></div>
+      <div class="tile dark"><h3>Seek shade</h3><p>Sunlight is strongest around midday. A hat and full sleeves help.</p></div>
+      <div class="tile"><h3>Check monthly</h3><p>Look over your skin in good light, including the back, scalp and feet.</p></div>
+      <div class="tile dark"><h3>Keep a record</h3><p>A photo taken today makes a change easier to see later.</p></div>
+    </div>
+
+    <h2>The ABCDE signs of a worrying mole</h2>
+    <div class="tiles five">
+      <div class="tile"><b>A</b><h3>Asymmetry</h3><p>One half does not match the other.</p></div>
+      <div class="tile"><b>B</b><h3>Border</h3><p>The edge is uneven or blurred.</p></div>
+      <div class="tile"><b>C</b><h3>Colour</h3><p>There is more than one shade.</p></div>
+      <div class="tile"><b>D</b><h3>Diameter</h3><p>It is wider than about 6 mm, though some are smaller.</p></div>
+      <div class="tile"><b>E</b><h3>Evolving</h3><p>Its size, shape or colour is changing.</p></div>
+    </div>
+
+    <h2>How DermaLens explains itself</h2>
+    <div class="tiles">
+      <div class="tile dark"><h3>The heatmap</h3><p>Shows which part of the photo influenced the photo model most.</p></div>
+      <div class="tile"><h3>The reason bars</h3><p>Show which answers pushed the patient-data model towards or against its result.</p></div>
+      <div class="tile dark"><h3>The doctor's review</h3><p>A dermatologist can agree, disagree and add notes.</p></div>
+    </div>
+
+    <div class="note">See a dermatologist for any spot that is new, changing, bleeding or not healing. This is a study project, not a medical diagnosis.</div>
+  </div>
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

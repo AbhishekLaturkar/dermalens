@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: dermalens-api
+    runtime: docker
+    healthCheckPath: /health
+    # PyTorch + SHAP + ResNet-18 need ~1 GB+ RAM; pick a plan with >= 1 GB RAM
+    envVars:
+      - key: DATA_DIR
+        value: /app/data
+      - key: MODELS_DIR
+        value: /app/models
+      - key: ALLOWED_ORIGINS
+        sync: false

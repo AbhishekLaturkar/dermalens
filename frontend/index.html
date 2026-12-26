@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DermaLens</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Derma<span>Lens</span></h1>
+    <p>Explainable skin lesion risk analysis</p>
+    <button type="button" id="logout" class="ghost">Log out</button>
+  </header>
+
+  <nav>
+    <a href="#analyse">Analyse</a>
+    <a href="#gradcam">Grad-CAM</a>
+    <a href="#charts">Charts</a>
+    <a href="#history">History</a>
+    <a href="#metrics">Performance</a>
+  </nav>
+
+  <div class="card bar-card">
+    <label>Patient<select id="patient"></select></label>
+    <form id="newPatient">
+      <label>New patient<input type="text" name="name" maxlength="80" placeholder="Name or ID" required></label>
+      <button type="submit">Add</button>
+    </form>
+  </div>
+
+  <h2 id="reportHead"></h2>
+
+  <main>
+    <form id="form" class="card">
+      <h2>Patient details</h2>
+      <div class="row">
+        <label>Age<input type="number" name="age" min="0" max="120" placeholder="e.g. 45" required></label>
+        <label>Body area<select name="region" id="region" required></select></label>
+      </div>
+
+      <h2>Symptoms <small>tick all that apply</small></h2>
+      <div id="symptoms" class="chips"></div>
+
+      <h2>Skin photo <small>optional</small></h2>
+      <label class="drop">
+        <input type="file" name="photo" id="photo" accept="image/*">
+        <span id="dropText">Click to choose a photo</span>
+        <img id="preview" alt="Selected photo" hidden>
+      </label>
+
+      <button type="submit" id="submit">Analyse skin</button>
+      <p id="error" role="alert"></p>
+    </form>
+
+    <section class="card">
+      <div id="empty">
+        <div class="lens"></div>
+        <p>Your result and its reasons will appear here.</p>
+      </div>
+
+      <div id="result" hidden>
+        <div id="banner">
+          <span id="risk"></span>
+          <p id="advice"></p>
+        </div>
+        <h2>Closest match</h2>
+        <h3 id="name"></h3>
+        <p id="why"></p>
+        <h2>Why the patient-data model decided</h2>
+        <p class="legend"><i class="up"></i>supports <i class="down"></i>opposes</p>
+        <ul id="reasons"></ul>
+
+        <form id="noteForm">
+          <h2>Doctor's review</h2>
+          <select name="verdict" id="verdict">
+            <option>Not reviewed</option>
+            <option>Agree</option>
+            <option>Disagree</option>
+          </select>
+          <textarea name="note" id="note" rows="4" maxlength="1000" placeholder="Notes"></textarea>
+          <button type="submit">Save review</button>
+          <p id="noteStatus"></p>
+        </form>
+        <button type="button" id="print">Print / Save as PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="card wide" id="charts" hidden>
+    <div id="pieBox">
+      <h2>Condition probabilities</h2>
+      <p id="pieNote" class="legend"></p>
+      <div class="pie-row"><div id="pie" role="img" aria-label="Pie chart of probabilities"></div><div id="legend"></div></div>
+    </div>
+
+    <h2>How this result was made</h2>
+    <div class="flow" id="photoFlow">
+      <span>Skin photo</span><b>&rarr;</b><span>CNN (ResNet18)</span><b>&rarr;</b><span>Last layer features</span><b>&rarr;</b><span>Gradients</span><b>&rarr;</b><span>Grad-CAM heatmap</span>
+    </div>
+    <div class="flow">
+      <span>Patient details</span><b>&rarr;</b><span>Random Forest</span><b>&rarr;</b><span>SHAP reasons</span>
+    </div>
+    <div class="flow">
+      <span>Model probabilities + symptoms</span><b>&rarr;</b><span>Risk rules</span><b>&rarr;</b><span id="flowEnd" class="end"></span>
+    </div>
+  </section>
+
+  <section class="card wide" id="camSection">
+    <h2>Grad-CAM: where the photo model looked</h2>
+    <p id="camNote">Analyse a photo to see the heatmap.</p>
+    <div id="cam" class="pair" hidden>
+      <figure><img id="original" alt="Original photo"><figcaption>Original photo</figcaption></figure>
+      <figure id="heatFigure"><img id="heatmap" alt="Grad-CAM heatmap"><figcaption id="caption"></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card wide">
+    <h2>Patient history</h2>
+    <div id="history"></div>
+  </section>
+
+  <section class="card wide" id="metrics">
+    <h2>Model performance on unseen patients</h2>
+    <div id="metricsBody">Loading...</div>
+  </section>
+
+  <footer>Study project. This is not a medical diagnosis. Please see a dermatologist.</footer>
+  <script src="config.js"></script>
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+  <script src="extras.js"></script>
+  <script src="dashboard.js"></script>
+  <script src="pages.js"></script>
+</body>
+</html>
